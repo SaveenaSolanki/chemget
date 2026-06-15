@@ -1,0 +1,7 @@
+input_smiles,name,is_valid,error_reason,parsed_atom_count,parsed_bond_count,sanitized
+CC(=O)OC1=CC=CC=C1C(=O)O,aspirin,True,,13,13,True
+CC(C)CC1=CC=C(C=C1)C(C)C(=O)O,ibuprofen,True,,15,15,True
+CN1C=NC2=C1C(=O)N(C(=O)N2C)C,caffeine,True,,14,15,True
+CCO,ethanol,True,,3,2,True
+C1=CC=CC=C1,benzene,True,,6,6,True
+invalid_smiles,bad,False,Invalid SMILES string,0,0,False

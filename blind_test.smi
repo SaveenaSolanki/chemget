@@ -1,0 +1,8 @@
+CC(=O)OC1=CC=CC=C1C(=O)O aspirin
+CC(C)CC1=CC=C(C=C1)C(C)C(=O)O ibuprofen
+CN1C=NC2=C1C(=O)N(C(=O)N2C)C caffeine
+CC(C)(C)OC(=O)N1CCC(CC1)N nicotine_like_bad_name
+C1CCCCC1 cyclohexane
+invalid_smiles bad
+CCO ethanol
+Cl.Cl.CN(CC)CCN1C2=CC=CC=C2SC3=CC=CC=C31 salt_example

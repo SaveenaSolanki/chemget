@@ -1,0 +1,9 @@
+molecule_id,canonical_smiles,murcko_scaffold,scaffold_inchikey,valid
+aspirin,CC(=O)OC1=CC=CC=C1C(=O)O,c1ccccc1,UHOVQNZJYSORNB-UHFFFAOYSA-N,True
+ibuprofen,CC(C)CC1=CC=C(C=C1)C(C)C(=O)O,c1ccccc1,UHOVQNZJYSORNB-UHFFFAOYSA-N,True
+caffeine,CN1C=NC2=C1C(=O)N(C(=O)N2C)C,O=c1[nH]c(=O)c2[nH]cnc2[nH]1,LRFVTYWOQMYALW-UHFFFAOYSA-N,True
+nicotine_like_bad_name,CC(C)(C)OC(=O)N1CCC(CC1)N,C1CCNCC1,NQRYJNQNLNOLGT-UHFFFAOYSA-N,True
+cyclohexane,C1CCCCC1,C1CCCCC1,XDTMQSROBMDMFD-UHFFFAOYSA-N,True
+bad,invalid_smiles,,,False
+ethanol,CCO,,,True
+salt_example,Cl.Cl.CN(CC)CCN1C2=CC=CC=C2SC3=CC=CC=C31,c1ccc2c(c1)Nc1ccccc1S2,WJFKNYWRSNBZNX-UHFFFAOYSA-N,True

@@ -1,0 +1,92 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chemget"
+version = "0.1.0"
+description = "gget-inspired CLI and Python toolkit for cheminformatics"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "ChemGet Contributors"}
+]
+keywords = [
+    "cheminformatics", "chemistry", "drug-discovery",
+    "molecules", "RDKit", "PubChem", "ChEMBL",
+    "CLI", "machine-learning"
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+
+dependencies = [
+    "typer>=0.9.0",
+    "rich>=13.0.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+    "scipy>=1.10.0",
+    "scikit-learn>=1.3.0",
+    "requests>=2.30.0",
+    "requests-cache>=1.0.0",
+    "pyarrow>=12.0.0",
+    "tqdm>=4.60.0",
+    "rdkit>=2023.9.0",
+]
+
+# ── RDKit notes ───────────────────────────────────────────────────────────────
+# RDKit is a core dependency.  pip install rdkit works on most platforms.
+# On some systems (Windows, older Linux) conda-forge is recommended:
+#   conda install -c conda-forge rdkit
+# The package-level import guard in chemget/__init__.py raises a clear error
+# if RDKit is missing at runtime, so users always see an actionable message.
+#
+# Optional extended dependencies are listed below under [project.optional-dependencies].
+
+[project.optional-dependencies]
+polars = ["polars>=0.20.0"]
+rdkit = ["rdkit>=2023.9.0"]
+full = [
+    "polars>=0.20.0",
+    "rdkit>=2023.9.0",
+    "mordredcommunity>=1.0.0",
+    "datamol>=0.11.0",
+    "scikit-fingerprints>=1.0.0",
+    "umap-learn>=0.5.0",
+    "hdbscan>=0.8.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "ruff>=0.1.0",
+    "mypy>=1.0.0",
+]
+
+[project.scripts]
+chemget = "chemget.cli:app"
+
+[tool.setuptools.packages.find]
+include = ["chemget*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+ignore = ["E402", "E501", "E701", "E702", "N806", "N803", "N813"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

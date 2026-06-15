@@ -1,0 +1,6 @@
+query,candidate_smiles,candidate_id,similarity_score,rank,method,model_name
+CC(=O)OC1=CC=CC=C1C(=O)O,CC(=O)OC1=CC=CC=C1C(=O)O,aspirin,1.0,1,tanimoto,ecfp6
+CC(=O)OC1=CC=CC=C1C(=O)O,CC(C)CC1=CC=C(C=C1)C(C)C(=O)O,ibuprofen,0.1481,2,tanimoto,ecfp6
+CC(=O)OC1=CC=CC=C1C(=O)O,C1=CC=CC=C1,benzene,0.0938,3,tanimoto,ecfp6
+CC(=O)OC1=CC=CC=C1C(=O)O,CCO,ethanol,0.0882,4,tanimoto,ecfp6
+CC(=O)OC1=CC=CC=C1C(=O)O,CN1C=NC2=C1C(=O)N(C(=O)N2C)C,caffeine,0.0656,5,tanimoto,ecfp6

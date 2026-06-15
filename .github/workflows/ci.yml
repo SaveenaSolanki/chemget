@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install system dependencies (RDKit)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq build-essential python3-dev libxrender-dev
+
+      - name: Install package with dev extras
+        run: |
+          pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Verify chemget imports
+        run: python -c "import chemget; print('chemget', chemget.__version__)"
+
+      - name: Ruff lint
+        run: ruff check .
+
+      - name: Unit tests
+        run: python -m pytest tests/ -q --tb=short
+
+      - name: CLI smoke tests (local)
+        run: |
+          chemget --help
+          chemget --version
+          chemget validate examples/molecules.smi
+          chemget descriptors examples/molecules.smi --type rdkit
+          chemget fingerprint examples/molecules.smi --type ecfp4 --n-bits 512
+          chemget scaffold examples/molecules.smi --summary
+
+      - name: Python API smoke test
+        run: |
+          python -c "
+          import chemget as cg
+          import pandas as pd
+          df = cg.validate(pd.DataFrame({'smiles': ['CCO', 'c1ccccc1']}))
+          assert len(df) == 2
+          df = cg.descriptors(pd.DataFrame({'smiles': ['CCO']}))
+          assert not df.empty
+          df = cg.fingerprint(pd.DataFrame({'smiles': ['CCO']}), fp_type='ecfp4', n_bits=128)
+          assert not df.empty
+          df = cg.druglike(pd.DataFrame({'smiles': ['CCO']}))
+          assert not df.empty
+          print('Python API smoke test: OK')
+          "
+
+      - name: Bioactivity CLI form tests (network)
+        continue-on-error: true
+        run: |
+          chemget bioactivity imatinib --target ABL1 --format csv --output /tmp/ba_test.csv 2>/dev/null || echo '(bioactivity network test skipped)'

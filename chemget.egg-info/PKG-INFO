@@ -1,0 +1,196 @@
+Metadata-Version: 2.4
+Name: chemget
+Version: 0.1.0
+Summary: gget-inspired CLI and Python toolkit for cheminformatics
+Author: ChemGet Contributors
+License: MIT
+Keywords: cheminformatics,chemistry,drug-discovery,molecules,RDKit,PubChem,ChEMBL,CLI,machine-learning
+Classifier: Development Status :: 3 - Alpha
+Classifier: Intended Audience :: Science/Research
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Programming Language :: Python :: 3.12
+Classifier: Topic :: Scientific/Engineering :: Chemistry
+Classifier: Topic :: Scientific/Engineering :: Bio-Informatics
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: typer>=0.9.0
+Requires-Dist: rich>=13.0.0
+Requires-Dist: pydantic>=2.0.0
+Requires-Dist: pydantic-settings>=2.0.0
+Requires-Dist: pandas>=2.0.0
+Requires-Dist: numpy>=1.24.0
+Requires-Dist: scipy>=1.10.0
+Requires-Dist: scikit-learn>=1.3.0
+Requires-Dist: requests>=2.30.0
+Requires-Dist: requests-cache>=1.0.0
+Requires-Dist: pyarrow>=12.0.0
+Requires-Dist: tqdm>=4.60.0
+Requires-Dist: rdkit>=2023.9.0
+Provides-Extra: polars
+Requires-Dist: polars>=0.20.0; extra == "polars"
+Provides-Extra: rdkit
+Requires-Dist: rdkit>=2023.9.0; extra == "rdkit"
+Provides-Extra: full
+Requires-Dist: polars>=0.20.0; extra == "full"
+Requires-Dist: rdkit>=2023.9.0; extra == "full"
+Requires-Dist: mordredcommunity>=1.0.0; extra == "full"
+Requires-Dist: datamol>=0.11.0; extra == "full"
+Requires-Dist: scikit-fingerprints>=1.0.0; extra == "full"
+Requires-Dist: umap-learn>=0.5.0; extra == "full"
+Requires-Dist: hdbscan>=0.8.0; extra == "full"
+Provides-Extra: dev
+Requires-Dist: pytest>=7.0.0; extra == "dev"
+Requires-Dist: pytest-cov>=4.0.0; extra == "dev"
+Requires-Dist: ruff>=0.1.0; extra == "dev"
+Requires-Dist: mypy>=1.0.0; extra == "dev"
+Dynamic: license-file
+
+# chemget
+
+**A gget-inspired CLI and Python toolkit for cheminformatics.**
+
+`chemget` lets you search molecules, compute descriptors, generate fingerprints, retrieve bioactivity data, build ML-ready datasets, and more — all from simple one-line commands.
+
+```bash
+chemget search aspirin
+chemget info aspirin
+chemget standardize molecules.smi
+chemget fingerprint molecules.smi --type ecfp6
+chemget similar aspirin --against library.smi --top 10
+chemget bioactivity imatinib --target ABL1
+chemget embed molecules.smi --model cdi
+```
+
+## Installation
+
+### Requirements
+
+- **Python 3.10+**
+- **RDKit** (required for all core cheminformatics modules)
+
+### From PyPI
+
+```bash
+pip install chemget
+
+# With optional dependencies:
+pip install chemget[full]
+```
+
+### From conda-forge (recommended for RDKit on some platforms)
+
+```bash
+conda create -n chemget python=3.12
+conda activate chemget
+conda install -c conda-forge rdkit
+pip install chemget
+```
+
+> **Note:** RDKit is a core dependency of chemget.  It is used in every module that
+> processes molecules (validation, descriptors, fingerprints, scaffolds, similarity,
+> substructure, clustering, chemical space, embeddings, drug-likeness, filters, and
+> more).  `pip install rdkit` works on most platforms.  If you encounter issues,
+> the conda-forge channel is the most reliable installation path for RDKit.
+
+### Verify installation
+
+```bash
+chemget --version
+chemget --help
+```
+
+## Troubleshooting
+
+### `ModuleNotFoundError: No module named 'rdkit'`
+
+RDKit is required for all core cheminformatics modules.  Install it:
+
+- **pip (most platforms):** `pip install rdkit`
+- **conda-forge (recommended for Windows / older Linux):** `conda install -c conda-forge rdkit`
+
+After installing, restart your Python session and try again.
+
+## Quick Start
+
+```python
+import chemget as cg
+
+# Search for a molecule
+df = cg.search("aspirin")
+print(df)
+
+# Compute descriptors
+df_desc = cg.descriptors("molecules.smi", kind="rdkit")
+print(df_desc)
+
+# Find similar molecules
+df_sim = cg.similar("aspirin", against="library.smi", top_k=10)
+print(df_sim)
+```
+
+## Module Reference
+
+| Module | CLI | Python | Description |
+|--------|-----|--------|-------------|
+| `search` | `chemget search` | `cg.search()` | Search molecules by name, SMILES, or ID |
+| `info` | `chemget info` | `cg.info()` | Molecule metadata |
+| `resolve` | `chemget resolve` | `cg.resolve()` | Cross-reference identifiers |
+| `validate` | `chemget validate` | `cg.validate()` | Validate molecular structures |
+| `canonical` | `chemget canonical` | `cg.canonical()` | Canonicalize SMILES |
+| `standardize` | `chemget standardize` | `cg.standardize()` | Standardize molecules |
+| `convert` | `chemget convert` | `cg.convert()` | Convert file formats |
+| `descriptors` | `chemget descriptors` | `cg.descriptors()` | Compute molecular descriptors |
+| `fingerprint` | `chemget fingerprint` | `cg.fingerprint()` | Generate fingerprints |
+| `scaffold` | `chemget scaffold` | `cg.scaffold()` | Extract Bemis-Murcko scaffolds |
+| `similar` | `chemget similar` | `cg.similar()` | Similarity search |
+| `substructure` | `chemget substructure` | `cg.substructure()` | Substructure search |
+| `cluster` | `chemget cluster` | `cg.cluster()` | Cluster molecules |
+| `diversity` | `chemget diversity` | `cg.diversity()` | Diverse subset selection |
+| `space` | `chemget space` | `cg.space()` | Chemical space projection |
+| `filter` | `chemget filter` | `cg.filter()` | Medicinal chemistry filters |
+| `target` | `chemget target` | `cg.target()` | Retrieve known targets |
+| `bioactivity` | `chemget bioactivity` | `cg.bioactivity()` | Bioactivity data retrieval |
+| `assay` | `chemget assay` | `cg.assay()` | Assay metadata |
+| `admet` | `chemget admet` | `cg.admet()` | ADMET predictions |
+| `tox` | `chemget tox` | `cg.tox()` | Toxicity predictions |
+| `druglike` | `chemget druglike` | `cg.druglike()` | Drug-likeness profiling |
+| `embed` | `chemget embed` | `cg.embed()` | Molecular embeddings |
+| `cdi` | `chemget cdi` | `cg.cdi()` | ChemicalDice embeddings |
+| `dataset` | `chemget dataset` | `cg.dataset()` | ML-ready dataset construction |
+| `split` | `chemget split` | `cg.split()` | Train/validation/test splits |
+| `benchmark` | `chemget benchmark` | `cg.benchmark()` | Benchmark representations |
+| `audit` | `chemget audit` | `cg.audit()` | Dataset quality control |
+| `report` | `chemget report` | `cg.report()` | Molecule reports |
+| `provenance` | `chemget provenance` | `cg.provenance()` | Track output provenance |
+| `cache` | `chemget cache` | `cg.cache()` | Manage API cache |
+| `cite` | `chemget cite` | `cg.cite()` | Generate citations |
+
+## Output Formats
+
+All modules support multiple output formats:
+- Terminal table (default)
+- CSV (`.csv`)
+- TSV (`.tsv`)
+- JSON (`.json`)
+- Parquet (`.parquet`)
+- SDF (`.sdf`)
+- NPZ (`.npz`)
+
+## Design Philosophy
+
+`chemget` follows the `gget` philosophy:
+
+- Each module answers one clear molecular question.
+- Modules can be used independently.
+- Outputs from one module feed into another.
+- All results include provenance metadata.
+- Always report failures; never silently drop molecules.
+- Reproducible by design with deterministic seeds and full provenance tracking.
+
+## License
+
+MIT
