@@ -131,7 +131,7 @@ All modules support multiple output formats:
 
 ## Design Philosophy
 
-`chemget` follows the `gget` philosophy:
+`chemget` :
 
 - Each module answers one clear molecular question.
 - Modules can be used independently.
