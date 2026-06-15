@@ -1,6 +1,6 @@
 # chemget
 
-**A gget-inspired CLI and Python toolkit for cheminformatics.**
+**A chemget CLI and Python toolkit for cheminformatics.**
 
 `chemget` lets you search molecules, compute descriptors, generate fingerprints, retrieve bioactivity data, build ML-ready datasets, and more — all from simple one-line commands.
 
