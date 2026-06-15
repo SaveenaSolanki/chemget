@@ -1,9 +1,0 @@
-input_smiles,name,standardized_smiles,canonical_smiles,inchikey,standardization_steps,valid,error_reason
-CC(=O)OC1=CC=CC=C1C(=O)O,aspirin,CC(=O)Oc1ccccc1C(=O)O,CC(=O)Oc1ccccc1C(=O)O,BSYNRYMUTXBXSQ-UHFFFAOYSA-N,,True,
-CC(C)CC1=CC=C(C=C1)C(C)C(=O)O,ibuprofen,CC(C)Cc1ccc(C(C)C(=O)O)cc1,CC(C)Cc1ccc(C(C)C(=O)O)cc1,HEFNNWSXXWATRW-UHFFFAOYSA-N,,True,
-CN1C=NC2=C1C(=O)N(C(=O)N2C)C,caffeine,Cn1c(=O)c2c(ncn2C)n(C)c1=O,Cn1c(=O)c2c(ncn2C)n(C)c1=O,RYYVLZVUVIJVGH-UHFFFAOYSA-N,,True,
-CC(C)(C)OC(=O)N1CCC(CC1)N,nicotine_like_bad_name,CC(C)(C)OC(=O)N1CCC(N)CC1,CC(C)(C)OC(=O)N1CCC(N)CC1,LZRDHSFPLUWYAX-UHFFFAOYSA-N,,True,
-C1CCCCC1,cyclohexane,C1CCCCC1,C1CCCCC1,XDTMQSROBMDMFD-UHFFFAOYSA-N,,True,
-invalid_smiles,bad,,,,Invalid SMILES string,False,Invalid SMILES string
-CCO,ethanol,CCO,CCO,LFQSCWFLJHTTHZ-UHFFFAOYSA-N,,True,
-Cl.Cl.CN(CC)CCN1C2=CC=CC=C2SC3=CC=CC=C31,salt_example,,,,Standardisation failed: 'tuple' object has no attribute 'sort',False,Standardisation failed: 'tuple' object has no attribute 'sort'

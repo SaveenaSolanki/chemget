@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Environment
+.env
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Test artifacts
+output.parquet
+output.csv
+*.parquet
+*.csv
+*.npy
+*.npz
+*.sdf
+
+# Cache
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.pyc

@@ -1,6 +1,6 @@
 """chemget - A gget-inspired CLI and Python toolkit for cheminformatics."""
 
-__version__ = "0.1.0"
+__version__ = "0.1.0rc1"
 
 # ── RDKit availability check ─────────────────────────────────────────────────
 # RDKit is a core dependency used in chemget/utils/smiles.py and most modules.
