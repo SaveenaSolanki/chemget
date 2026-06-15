@@ -30,3 +30,22 @@ output.csv
 .ruff_cache/
 .mypy_cache/
 *.pyc
+
+# Build metadata / packaging artifacts
+*.egg-info/
+build/
+dist/
+
+# Local generated validation/demo outputs
+blind_*
+demos/*/*.parquet
+demos/*/*_validate.csv
+demos/*/*_standardized.csv
+demos/*/*_descriptors.csv
+demos/*/*_fingerprints.csv
+demos/*/*_scaffolds.csv
+demos/*/*_similarity.csv
+demos/*/*_audit.json
+demos/*/*_bioactivity.csv
+demos/*/*_targets.csv
+demos/*/*_report.md
